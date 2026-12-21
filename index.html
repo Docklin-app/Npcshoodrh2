@@ -4,84 +4,141 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NPCSHOOD — 357 Hoods. Every Hood Changes.</title>
-<meta name="description" content="NPCSHOOD: 357 flat-faced NPCs in graffiti hoodies. Every hood changes. GTD free.">
+<meta name="description" content="NPCSHOOD: 357 flat-faced NPCs in graffiti hoodies. 10 GTD free, public $1 in ETH. Mint 22 Dec 19:00 UTC.">
 <meta property="og:title" content="NPCSHOOD">
-<meta property="og:description" content="357 hoods. Every hood changes.">
+<meta property="og:description" content="357 hoods. Every hood changes. Mint 22 Dec 19:00 UTC.">
 <meta property="og:image" content="https://raw.githubusercontent.com/Docklin-app/Npcshoodrh2/main/nft/240.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="https://raw.githubusercontent.com/Docklin-app/Npcshoodrh2/main/nft/001.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--lime:#aafa00;--ink:#070807;--bone:#f2f0e6;--muted:#9a9c90;--card:#101110;--line:#26281f}
+:root{--lime:#aafa00;--ink:#0a0c05;--bone:#f5f3e8;--pink:#ff4fd8;--cyan:#2ee6ff;--gold:#ffc400;--violet:#8b5cff}
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--ink);color:var(--bone);font-family:"Arial Black",Arial,sans-serif;overflow-x:hidden}
-::selection{background:var(--lime);color:#000}
+html{scroll-behavior:smooth}
+body{color:var(--bone);font-family:"Space Grotesk",Arial,sans-serif;overflow-x:hidden;background:var(--ink)}
+::selection{background:var(--pink);color:#fff}
 a{color:inherit;text-decoration:none}
-.mono{font-family:"Courier New",monospace;letter-spacing:.16em;text-transform:uppercase;font-size:11px}
-header{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;
-  padding:14px 22px;background:rgba(7,8,7,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.logo{font-size:20px}.logo b{color:var(--lime)}
-.btn{display:inline-block;background:var(--lime);color:#000;padding:13px 30px;border-radius:999px;
-  font-size:13px;letter-spacing:.06em;text-transform:uppercase;border:2px solid var(--lime);transition:.2s;cursor:pointer;font-family:inherit}
-.btn:hover{background:transparent;color:var(--lime)}
-.btn.ghost{background:transparent;color:var(--bone);border-color:var(--line)}
-.btn.ghost:hover{border-color:var(--lime);color:var(--lime)}
+.mono{font-family:"Space Grotesk",monospace;letter-spacing:.22em;text-transform:uppercase;font-size:11px;font-weight:700}
+
+/* animated background */
+.bg{position:fixed;inset:0;z-index:-3;background:
+  radial-gradient(900px 600px at 15% -10%,rgba(170,250,0,.28),transparent 60%),
+  radial-gradient(800px 600px at 95% 10%,rgba(255,79,216,.22),transparent 60%),
+  radial-gradient(900px 700px at 50% 115%,rgba(46,230,255,.18),transparent 60%),
+  linear-gradient(180deg,#0d1006,#070807 45%,#0a0c05)}
+.bg::after{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(170,250,0,.055) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(170,250,0,.055) 1px,transparent 1px);
+  background-size:54px 54px;
+  mask-image:radial-gradient(ellipse 90% 70% at 50% 30%,#000 30%,transparent 75%)}
+.grain{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.55;
+  background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:3px 3px}
+.splatter{position:absolute;border-radius:50%;pointer-events:none;filter:blur(2px)}
+
+header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;
+  padding:14px 22px;background:rgba(10,12,5,.72);backdrop-filter:blur(14px);border-bottom:2px solid rgba(170,250,0,.25)}
+.logo{font-family:"Archivo Black";font-size:21px;letter-spacing:.01em}
+.logo b{color:var(--lime);text-shadow:0 0 18px rgba(170,250,0,.65)}
+
+/* chunky sticker buttons */
+.btn{display:inline-block;font-family:"Archivo Black";text-transform:uppercase;letter-spacing:.04em;
+  font-size:14px;padding:15px 32px;border-radius:16px;border:3px solid #000;color:#000;
+  background:linear-gradient(180deg,#d8ff5e,var(--lime) 55%,#7fd400);
+  box-shadow:0 6px 0 #000,0 14px 34px rgba(170,250,0,.35);transition:.15s;cursor:pointer}
+.btn:hover{transform:translate(-2px,-3px) rotate(-1deg);box-shadow:3px 9px 0 #000,0 20px 44px rgba(170,250,0,.5)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #000}
+.btn.pink{background:linear-gradient(180deg,#ff8ae6,var(--pink) 55%,#d61fb0);color:#fff;
+  box-shadow:0 6px 0 #000,0 14px 34px rgba(255,79,216,.4)}
+.btn.pink:hover{box-shadow:3px 9px 0 #000,0 20px 44px rgba(255,79,216,.55)}
+.btn.small{padding:11px 24px;font-size:12px;border-radius:13px}
+
 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;
-  text-align:center;padding:110px 20px 50px;position:relative}
-.blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.3;pointer-events:none}
-.tag{color:var(--lime);border:1px solid var(--lime);border-radius:999px;padding:7px 16px;margin-bottom:24px}
-h1{font-size:clamp(58px,14vw,180px);line-height:.9;text-transform:uppercase}
-h1 .hood{color:transparent;-webkit-text-stroke:3px var(--lime)}
-h1 .dot{color:var(--lime)}
-.hero p{color:var(--muted);font-family:Arial,sans-serif;font-weight:700;font-size:clamp(15px,2.4vw,19px);margin:26px 0 32px}
-.hero p b{color:var(--bone)}
-.cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
-.faces{display:flex;gap:14px;margin-top:48px;flex-wrap:wrap;justify-content:center}
-.faces img{width:clamp(92px,16vw,150px);aspect-ratio:1;object-fit:cover;border-radius:18px;
-  border:2px solid var(--line);transform:rotate(-3deg);transition:.25s}
-.faces img:nth-child(even){transform:rotate(3deg) translateY(10px)}
-.faces img:hover{transform:scale(1.07);border-color:var(--lime)}
-.marquee{background:var(--lime);color:#000;overflow:hidden;white-space:nowrap;padding:10px 0;transform:rotate(-1.2deg) scale(1.02)}
-.marquee div{display:inline-block;animation:scroll 20s linear infinite;font-size:18px;text-transform:uppercase}
+  text-align:center;padding:118px 20px 56px;position:relative}
+.tag{color:#000;background:var(--gold);border:3px solid #000;border-radius:999px;padding:8px 18px;
+  box-shadow:4px 4px 0 #000;transform:rotate(-2deg);margin-bottom:28px}
+h1{font-family:"Archivo Black";font-size:clamp(64px,15vw,196px);line-height:.88;text-transform:uppercase;
+  letter-spacing:-.015em;text-shadow:6px 6px 0 #000}
+h1 .hood{color:transparent;-webkit-text-stroke:4px var(--lime);
+  filter:drop-shadow(0 0 22px rgba(170,250,0,.45))}
+h1 .dot{color:var(--pink);-webkit-text-stroke:0}
+.hero p{font-size:clamp(16px,2.6vw,21px);font-weight:700;color:#c9ccb8;margin:28px 0 34px}
+.hero p b{color:var(--lime)}
+.cta{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.faces{display:flex;gap:18px;margin-top:54px;flex-wrap:wrap;justify-content:center;perspective:800px}
+.faces figure{position:relative;transform:rotate(-4deg);transition:.3s}
+.faces figure:nth-child(2){transform:rotate(3deg) translateY(14px)}
+.faces figure:nth-child(3){transform:rotate(-2deg)}
+.faces figure:nth-child(4){transform:rotate(4deg) translateY(14px)}
+.faces figure:hover{transform:rotate(0) translateY(-8px) scale(1.06);z-index:3}
+.faces img{width:clamp(110px,19vw,176px);aspect-ratio:1;object-fit:cover;display:block;
+  border:4px solid #000;border-radius:22px;box-shadow:7px 7px 0 #000,0 0 0 3px var(--lime),0 24px 50px rgba(0,0,0,.55)}
+.faces figure:nth-child(2) img{box-shadow:7px 7px 0 #000,0 0 0 3px var(--pink),0 24px 50px rgba(0,0,0,.55)}
+.faces figure:nth-child(3) img{box-shadow:7px 7px 0 #000,0 0 0 3px var(--cyan),0 24px 50px rgba(0,0,0,.55)}
+.faces figure:nth-child(4) img{box-shadow:7px 7px 0 #000,0 0 0 3px var(--gold),0 24px 50px rgba(0,0,0,.55)}
+.faces figcaption{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%) rotate(-3deg);
+  background:#000;color:var(--lime);border:2px solid var(--lime);border-radius:999px;
+  padding:4px 14px;font-family:"Archivo Black";font-size:12px;white-space:nowrap}
+
+.marquee{background:var(--lime);color:#000;overflow:hidden;white-space:nowrap;padding:12px 0;
+  border-top:3px solid #000;border-bottom:3px solid #000;transform:rotate(-1.4deg) scale(1.03);
+  box-shadow:0 10px 40px rgba(170,250,0,.3)}
+.marquee div{display:inline-block;animation:scroll 18s linear infinite;
+  font-family:"Archivo Black";font-size:19px;text-transform:uppercase}
 @keyframes scroll{to{transform:translateX(-50%)}}
-section{max-width:1180px;margin:0 auto;padding:84px 22px}
-h2{font-size:clamp(32px,6vw,58px);line-height:1;text-transform:uppercase;text-align:center}
-.sub{text-align:center;color:var(--muted);font-family:Arial,sans-serif;font-weight:700;margin-top:14px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:40px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;text-align:center}
-.stat .num{font-size:44px;color:var(--lime);line-height:1}
-.stat .lbl{margin-top:10px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:40px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.2s}
-.card:hover{transform:translateY(-5px);border-color:var(--lime)}
-.card img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
-.card .meta{padding:11px 14px;display:flex;justify-content:space-between}
-.card .meta span:last-child{color:var(--muted)}
-.more{text-align:center;margin-top:34px}
-.mint{background:var(--lime);color:#000;border-radius:28px;padding:56px 30px;text-align:center}
-.mint p{font-family:Arial,sans-serif;font-weight:700;margin:16px auto 28px;max-width:480px;line-height:1.6}
-.mint .btn{background:#000;color:var(--lime);border-color:#000}
-.mint .btn:hover{background:transparent;color:#000}
-footer{border-top:1px solid var(--line);padding:40px 22px;text-align:center;color:var(--muted)}
-footer .big{font-size:clamp(34px,8vw,80px);color:var(--bone);text-transform:uppercase;line-height:1;margin-bottom:14px}
+
+section{max-width:1120px;margin:0 auto;padding:78px 22px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
+.stat{border:3px solid #000;border-radius:24px;padding:30px 22px;text-align:center;transform:rotate(-1deg);
+  box-shadow:7px 7px 0 #000;transition:.2s}
+.stat:nth-child(even){transform:rotate(1.2deg)}
+.stat:hover{transform:rotate(0) translateY(-5px)}
+.stat .num{font-family:"Archivo Black";font-size:52px;line-height:1;color:#000}
+.stat .lbl{margin-top:10px;color:rgba(0,0,0,.65)}
+.stat.s1{background:linear-gradient(160deg,#d8ff5e,var(--lime))}
+.stat.s2{background:linear-gradient(160deg,#ff8ae6,var(--pink))}.stat.s2 .num{color:#fff}
+.stat.s3{background:linear-gradient(160deg,#8ff3ff,var(--cyan))}
+.stat.s4{background:linear-gradient(160deg,#ffe066,var(--gold))}
+
+.mint{position:relative;border:4px solid #000;border-radius:34px;padding:64px 30px;text-align:center;color:#000;
+  background:linear-gradient(150deg,#d8ff5e,var(--lime) 45%,#63c800);
+  box-shadow:10px 10px 0 #000,0 30px 80px rgba(170,250,0,.35);overflow:hidden}
+.mint::before{content:"";position:absolute;inset:0;
+  background-image:radial-gradient(rgba(0,0,0,.14) 1.6px,transparent 1.6px);background-size:16px 16px}
+.mint>*{position:relative}
+.mint h2{font-family:"Archivo Black";font-size:clamp(38px,7.5vw,72px);line-height:.95;text-transform:uppercase}
+#cd{display:inline-block;background:#000;color:var(--lime);border-radius:16px;padding:12px 26px;margin-top:24px;
+  font-family:"Archivo Black";font-size:clamp(17px,3.4vw,26px);letter-spacing:.06em;
+  box-shadow:0 0 34px rgba(0,0,0,.45);transform:rotate(-1deg)}
+.mint p{font-weight:700;font-size:17px;line-height:1.65;margin:26px auto 32px;max-width:520px}
+.mint .btn{background:#000;color:var(--lime);box-shadow:0 6px 0 rgba(0,0,0,.55),0 16px 40px rgba(0,0,0,.4)}
+
+footer{padding:52px 22px 44px;text-align:center;color:#8f927f}
+footer .big{font-family:"Archivo Black";font-size:clamp(38px,9vw,92px);text-transform:uppercase;line-height:1;
+  color:var(--bone);text-shadow:5px 5px 0 #000}
 footer .big b{color:var(--lime)}
+footer a{color:var(--lime);font-weight:700}
 </style>
 </head>
 <body>
+<div class="bg"></div><div class="grain"></div>
 
 <header>
   <a class="logo" href="#">NPC<b>SHOOD</b></a>
-  <a class="btn" href="#mint">Mint</a>
+  <a class="btn small" href="#mint">Mint</a>
 </header>
 
 <div class="hero">
-  <div class="blob" style="width:420px;height:420px;background:var(--lime);top:-120px;left:-120px"></div>
-  <div class="blob" style="width:340px;height:340px;background:#ff4fd8;bottom:-100px;right:-80px"></div>
+  <span class="splatter" style="width:16px;height:16px;background:var(--pink);top:18%;left:12%"></span>
+  <span class="splatter" style="width:10px;height:10px;background:var(--cyan);top:26%;right:14%"></span>
+  <span class="splatter" style="width:12px;height:12px;background:var(--gold);bottom:22%;left:9%"></span>
+  <span class="splatter" style="width:9px;height:9px;background:var(--lime);bottom:30%;right:10%"></span>
   <div class="tag mono">Mint 22 Dec · 19:00 UTC</div>
   <h1>NPC<br><span class="hood">SHOOD</span><span class="dot">.</span></h1>
   <p>Flat faces. <b>Every hood changes.</b></p>
   <div class="cta">
     <a class="btn" href="https://x.com/NpcsHood" target="_blank" rel="noopener">Get GTD on X</a>
-    <a class="btn ghost" href="https://github.com/Docklin-app/Npcshoodrh2" target="_blank" rel="noopener">Vault</a>
+    <a class="btn pink" href="#mint">Mint info</a>
   </div>
   <div class="faces" id="faces"></div>
 </div>
@@ -90,40 +147,40 @@ footer .big b{color:var(--lime)}
 
 <section>
   <div class="stats">
-    <div class="stat"><div class="num">357</div><div class="lbl mono">Supply</div></div>
-    <div class="stat"><div class="num">347</div><div class="lbl mono">Public</div></div>
-    <div class="stat"><div class="num">$1</div><div class="lbl mono">Public price · ETH</div></div>
-    <div class="stat"><div class="num">10</div><div class="lbl mono">GTD free</div></div>
+    <div class="stat s1"><div class="num">357</div><div class="lbl mono">Supply</div></div>
+    <div class="stat s2"><div class="num">10</div><div class="lbl mono">GTD free</div></div>
+    <div class="stat s3"><div class="num">347</div><div class="lbl mono">Public</div></div>
+    <div class="stat s4"><div class="num">$1</div><div class="lbl mono">Public · ETH</div></div>
   </div>
 </section>
-
 
 <section id="mint">
   <div class="mint">
     <h2>Mint 22 Dec<br>19:00 UTC</h2>
-    <div class="mono" id="cd" style="font-size:15px;margin-top:14px"></div>
+    <div id="cd"></div>
     <p>10 GTD free. The rest public, $1 in ETH.<br>Follow on X, like, repost, quote, drop your wallet.</p>
-    <a class="btn" href="https://github.com/Docklin-app/Npcshoodrh2" target="_blank" rel="noopener">View vault</a>
+    <a class="btn" href="https://x.com/NpcsHood" target="_blank" rel="noopener">@NpcsHood</a>
   </div>
 </section>
 
 <footer>
   <div class="big">NPC<b>SHOOD</b></div>
-  <div class="mono">357 hoods · every hood changes</div>
-  <p style="margin-top:16px" class="mono"><a href="https://x.com/NpcsHood" target="_blank" rel="noopener">@NpcsHood on X</a></p>
+  <div class="mono" style="margin:16px 0">357 hoods · every hood changes</div>
+  <div class="mono"><a href="https://x.com/NpcsHood" target="_blank" rel="noopener">@NpcsHood on X</a>
+  &nbsp;·&nbsp; <a href="https://github.com/Docklin-app/Npcshoodrh2" target="_blank" rel="noopener">Vault</a></div>
 </footer>
 
 <script>
 const BASE="https://raw.githubusercontent.com/Docklin-app/Npcshoodrh2/main/nft/";
 const pad=n=>String(n).padStart(3,"0");
 document.getElementById("faces").innerHTML=
-  [240,276,333,150].map(n=>`<img src="${BASE}${pad(n)}.webp" alt="NPCSHOOD #${n}" loading="lazy">`).join("");
-document.getElementById("mq").textContent="NPCSHOOD ✦ 357 HOODS ✦ EVERY HOOD CHANGES ✦ GTD FREE ✦ ".repeat(6);
+  [240,276,333,150].map(n=>`<figure><img src="${BASE}${pad(n)}.webp" alt="NPCSHOOD #${n}" loading="lazy"><figcaption>#${n}</figcaption></figure>`).join("");
+document.getElementById("mq").textContent="NPCSHOOD ✦ 357 HOODS ✦ EVERY HOOD CHANGES ✦ GTD FREE 10 ✦ PUBLIC $1 ✦ ".repeat(5);
 const T=new Date("2026-12-22T19:00:00Z").getTime();
-function tick(){const d=T-Date.now();const el=document.getElementById("cd");
+function tick(){const d=T-Date.now(),el=document.getElementById("cd");
   if(d<=0){el.textContent="MINT IS LIVE";return}
-  const h=Math.floor(d/3.6e6),m=Math.floor(d%3.6e6/6e4),sec=Math.floor(d%6e4/1e3);
-  el.textContent=h+"h "+String(m).padStart(2,"0")+"m "+String(sec).padStart(2,"0")+"s left";}
+  const h=Math.floor(d/3.6e6),m=Math.floor(d%3.6e6/6e4),s=Math.floor(d%6e4/1e3);
+  el.textContent=h+"H "+String(m).padStart(2,"0")+"M "+String(s).padStart(2,"0")+"S LEFT";}
 tick();setInterval(tick,1000);
 </script>
 </body>
