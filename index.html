@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NPCSHOOD — 357 Hoods. Every Hood Changes.</title>
-<meta name="description" content="NPCSHOOD: 357 flat-faced NPCs in graffiti hoodies. 10 GTD free, public $1 in ETH. Mint 22 Dec 19:00 UTC.">
+<meta name="description" content="NPCSHOOD: 357 flat-faced NPCs in graffiti hoodies. 10 GTD free, public $1 in ETH. Mint 22 Dec 12:00 UTC.">
 <meta property="og:title" content="NPCSHOOD">
-<meta property="og:description" content="357 hoods. Every hood changes. Mint 22 Dec 19:00 UTC.">
+<meta property="og:description" content="357 hoods. Every hood changes. Mint 22 Dec 12:00 UTC.">
 <meta property="og:image" content="https://raw.githubusercontent.com/Docklin-app/Npcshoodrh2/main/nft/240.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="https://raw.githubusercontent.com/Docklin-app/Npcshoodrh2/main/nft/001.webp">
@@ -133,7 +133,7 @@ footer a{color:var(--lime);font-weight:700}
   <span class="splatter" style="width:10px;height:10px;background:var(--cyan);top:26%;right:14%"></span>
   <span class="splatter" style="width:12px;height:12px;background:var(--gold);bottom:22%;left:9%"></span>
   <span class="splatter" style="width:9px;height:9px;background:var(--lime);bottom:30%;right:10%"></span>
-  <div class="tag mono">Mint 22 Dec · 19:00 UTC</div>
+  <div class="tag mono">Mint 22 Dec · 12:00 UTC</div>
   <h1>NPC<br><span class="hood">SHOOD</span><span class="dot">.</span></h1>
   <p>Flat faces. <b>Every hood changes.</b></p>
   <div class="cta">
@@ -156,7 +156,7 @@ footer a{color:var(--lime);font-weight:700}
 
 <section id="mint">
   <div class="mint">
-    <h2>Mint 22 Dec<br>19:00 UTC</h2>
+    <h2>Mint 22 Dec<br>12:00 UTC</h2>
     <div id="cd"></div>
     <p>10 GTD free. The rest public, $1 in ETH.<br>Follow on X, like, repost, quote, drop your wallet.</p>
     <a class="btn" href="https://x.com/NpcsHood" target="_blank" rel="noopener">@NpcsHood</a>
@@ -176,7 +176,7 @@ const pad=n=>String(n).padStart(3,"0");
 document.getElementById("faces").innerHTML=
   [240,276,333,150].map(n=>`<figure><img src="${BASE}${pad(n)}.webp" alt="NPCSHOOD #${n}" loading="lazy"><figcaption>#${n}</figcaption></figure>`).join("");
 document.getElementById("mq").textContent="NPCSHOOD ✦ 357 HOODS ✦ EVERY HOOD CHANGES ✦ GTD FREE 10 ✦ PUBLIC $1 ✦ ".repeat(5);
-const T=new Date("2026-12-22T19:00:00Z").getTime();
+const T=new Date("2026-12-22T12:00:00Z").getTime();
 function tick(){const d=T-Date.now(),el=document.getElementById("cd");
   if(d<=0){el.textContent="MINT IS LIVE";return}
   const h=Math.floor(d/3.6e6),m=Math.floor(d%3.6e6/6e4),s=Math.floor(d%6e4/1e3);
