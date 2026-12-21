@@ -76,7 +76,7 @@ footer .big b{color:var(--lime)}
 <div class="hero">
   <div class="blob" style="width:420px;height:420px;background:var(--lime);top:-120px;left:-120px"></div>
   <div class="blob" style="width:340px;height:340px;background:#ff4fd8;bottom:-100px;right:-80px"></div>
-  <div class="tag mono">357 pieces · GTD free 10</div>
+  <div class="tag mono">Mint 22 Dec · 19:00 UTC</div>
   <h1>NPC<br><span class="hood">SHOOD</span><span class="dot">.</span></h1>
   <p>Flat faces. <b>Every hood changes.</b></p>
   <div class="cta">
@@ -100,7 +100,8 @@ footer .big b{color:var(--lime)}
 
 <section id="mint">
   <div class="mint">
-    <h2>GTD free. Only 10.</h2>
+    <h2>Mint 22 Dec<br>19:00 UTC</h2>
+    <div class="mono" id="cd" style="font-size:15px;margin-top:14px"></div>
     <p>10 GTD free. The rest public, $1 in ETH.<br>Follow on X, like, repost, quote, drop your wallet.</p>
     <a class="btn" href="https://github.com/Docklin-app/Npcshoodrh2" target="_blank" rel="noopener">View vault</a>
   </div>
@@ -118,6 +119,12 @@ const pad=n=>String(n).padStart(3,"0");
 document.getElementById("faces").innerHTML=
   [240,276,333,150].map(n=>`<img src="${BASE}${pad(n)}.webp" alt="NPCSHOOD #${n}" loading="lazy">`).join("");
 document.getElementById("mq").textContent="NPCSHOOD ✦ 357 HOODS ✦ EVERY HOOD CHANGES ✦ GTD FREE ✦ ".repeat(6);
+const T=new Date("2026-12-22T19:00:00Z").getTime();
+function tick(){const d=T-Date.now();const el=document.getElementById("cd");
+  if(d<=0){el.textContent="MINT IS LIVE";return}
+  const h=Math.floor(d/3.6e6),m=Math.floor(d%3.6e6/6e4),sec=Math.floor(d%6e4/1e3);
+  el.textContent=h+"h "+String(m).padStart(2,"0")+"m "+String(sec).padStart(2,"0")+"s left";}
+tick();setInterval(tick,1000);
 </script>
 </body>
 </html>
