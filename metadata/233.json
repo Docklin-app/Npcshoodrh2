@@ -1,0 +1,35 @@
+{
+  "name": "NPCSHOOD #233",
+  "description": "NPCSHOOD \u2014 flat-faced NPC in a graffiti hoodie. Every hood, background and accessory changes.",
+  "image": "https://raw.githubusercontent.com/Docklin-app/Npcshoodrh2/main/nft/233.webp",
+  "attributes": [
+    {
+      "trait_type": "Background",
+      "value": "green"
+    },
+    {
+      "trait_type": "Clothing",
+      "value": "puffer jacket"
+    },
+    {
+      "trait_type": "Fur",
+      "value": "diamond"
+    },
+    {
+      "trait_type": "Eyes",
+      "value": "cyber"
+    },
+    {
+      "trait_type": "Head",
+      "value": "headphones"
+    },
+    {
+      "trait_type": "Mouth",
+      "value": "golden"
+    },
+    {
+      "trait_type": "Swag",
+      "value": "bags"
+    }
+  ]
+}
