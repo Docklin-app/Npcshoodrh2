@@ -81,7 +81,7 @@ footer .big b{color:var(--lime)}
   <p>Flat faces. <b>Every hood changes.</b></p>
   <div class="cta">
     <a class="btn" href="#mint">Get GTD</a>
-    <a class="btn ghost" href="#hoods">See hoods</a>
+    <a class="btn ghost" href="https://github.com/Docklin-app/Npcshoodrh2" target="_blank" rel="noopener">Vault</a>
   </div>
   <div class="faces" id="faces"></div>
 </div>
@@ -97,12 +97,6 @@ footer .big b{color:var(--lime)}
   </div>
 </section>
 
-<section id="hoods">
-  <h2>The Hoods</h2>
-  <p class="sub">Real pieces from the collection.</p>
-  <div class="grid" id="grid"></div>
-  <div class="more"><button class="btn ghost" id="shuffle">Shuffle</button></div>
-</section>
 
 <section id="mint">
   <div class="mint">
@@ -121,16 +115,8 @@ footer .big b{color:var(--lime)}
 const BASE="https://raw.githubusercontent.com/Docklin-app/Npcshoodrh2/main/nft/";
 const pad=n=>String(n).padStart(3,"0");
 document.getElementById("faces").innerHTML=
-  [240,7,276,150,333,42].map(n=>`<img src="${BASE}${pad(n)}.webp" alt="NPCSHOOD #${n}" loading="lazy">`).join("");
+  [240,276,333,150].map(n=>`<img src="${BASE}${pad(n)}.webp" alt="NPCSHOOD #${n}" loading="lazy">`).join("");
 document.getElementById("mq").textContent="NPCSHOOD ✦ 357 HOODS ✦ EVERY HOOD CHANGES ✦ GTD FREE ✦ ".repeat(6);
-function render(){
-  const s=new Set();while(s.size<24)s.add(1+Math.floor(Math.random()*357));
-  document.getElementById("grid").innerHTML=[...s].sort((a,b)=>a-b).map(n=>`
-    <div class="card"><img src="${BASE}${pad(n)}.webp" alt="NPCSHOOD #${n}" loading="lazy">
-    <div class="meta"><span>#${n}</span><span class="mono">NPCSHOOD</span></div></div>`).join("");
-}
-render();
-document.getElementById("shuffle").addEventListener("click",render);
 </script>
 </body>
 </html>
