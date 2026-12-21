@@ -2,5 +2,34 @@
   "name": "NPCSHOOD #118",
   "description": "NPCSHOOD \u2014 flat-faced NPC in a graffiti hoodie. Every hood, background and accessory changes.",
   "image": "https://raw.githubusercontent.com/Docklin-app/Npcshoodrh2/main/nft/118.webp",
-  "attributes": []
+  "attributes": [
+    {
+      "trait_type": "Background",
+      "value": "teal"
+    },
+    {
+      "trait_type": "Clothing",
+      "value": "kimono"
+    },
+    {
+      "trait_type": "Fur",
+      "value": "blue"
+    },
+    {
+      "trait_type": "Eyes",
+      "value": "dot"
+    },
+    {
+      "trait_type": "Head",
+      "value": "straw hat"
+    },
+    {
+      "trait_type": "Mouth",
+      "value": "scarf"
+    },
+    {
+      "trait_type": "Swag",
+      "value": "none"
+    }
+  ]
 }
