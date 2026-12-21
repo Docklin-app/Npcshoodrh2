@@ -3,242 +3,134 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NPCSHOOD — 357 Flat-Faced NPCs. Every Hood Changes.</title>
-<meta name="description" content="NPCSHOOD is a 357-piece NFT collection of flat-faced NPCs in graffiti hoodies. Every hood, background and accessory changes. No two are the same.">
+<title>NPCSHOOD — 357 Hoods. Every Hood Changes.</title>
+<meta name="description" content="NPCSHOOD: 357 flat-faced NPCs in graffiti hoodies. Every hood changes. GTD free.">
 <meta property="og:title" content="NPCSHOOD">
-<meta property="og:description" content="357 flat-faced NPCs. Every hood changes.">
+<meta property="og:description" content="357 hoods. Every hood changes.">
 <meta property="og:image" content="https://raw.githubusercontent.com/Docklin-app/Npcshoodrh2/main/nft/240.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="https://raw.githubusercontent.com/Docklin-app/Npcshoodrh2/main/nft/001.webp">
 <style>
-:root{
-  --lime:#aafa00; --ink:#070807; --bone:#f2f0e6; --muted:#9a9c90;
-  --card:#101110; --line:#26281f; --pink:#ff4fd8; --cyan:#35e0ff; --gold:#ffc400;
-}
+:root{--lime:#aafa00;--ink:#070807;--bone:#f2f0e6;--muted:#9a9c90;--card:#101110;--line:#26281f}
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:var(--ink);color:var(--bone);font-family:"Arial Black",Arial,Helvetica,sans-serif;overflow-x:hidden}
+body{background:var(--ink);color:var(--bone);font-family:"Arial Black",Arial,sans-serif;overflow-x:hidden}
 ::selection{background:var(--lime);color:#000}
 a{color:inherit;text-decoration:none}
-.mono{font-family:"Courier New",monospace;letter-spacing:.14em;text-transform:uppercase;font-size:11px}
-
-/* grain + splatter */
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.5;
-  background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:3px 3px}
-.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.35;pointer-events:none}
-
+.mono{font-family:"Courier New",monospace;letter-spacing:.16em;text-transform:uppercase;font-size:11px}
 header{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;
-  padding:14px 22px;background:rgba(7,8,7,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.logo{font-size:20px;letter-spacing:.02em}
-.logo b{color:var(--lime)}
-nav{display:flex;gap:22px}
-nav a{font-family:"Courier New",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-nav a:hover{color:var(--lime)}
-.btn{display:inline-block;background:var(--lime);color:#000;padding:12px 26px;border-radius:999px;
-  font-size:13px;letter-spacing:.06em;text-transform:uppercase;transition:.2s;border:2px solid var(--lime)}
-.btn:hover{background:transparent;color:var(--lime);transform:translateY(-2px)}
+  padding:14px 22px;background:rgba(7,8,7,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font-size:20px}.logo b{color:var(--lime)}
+.btn{display:inline-block;background:var(--lime);color:#000;padding:13px 30px;border-radius:999px;
+  font-size:13px;letter-spacing:.06em;text-transform:uppercase;border:2px solid var(--lime);transition:.2s;cursor:pointer;font-family:inherit}
+.btn:hover{background:transparent;color:var(--lime)}
 .btn.ghost{background:transparent;color:var(--bone);border-color:var(--line)}
 .btn.ghost:hover{border-color:var(--lime);color:var(--lime)}
-
 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;
-  text-align:center;padding:120px 20px 60px;position:relative}
-.hero .tag{color:var(--lime);border:1px solid var(--lime);border-radius:999px;padding:7px 16px;margin-bottom:26px}
-h1{font-size:clamp(56px,13vw,168px);line-height:.92;letter-spacing:-.01em;text-transform:uppercase}
+  text-align:center;padding:110px 20px 50px;position:relative}
+.blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.3;pointer-events:none}
+.tag{color:var(--lime);border:1px solid var(--lime);border-radius:999px;padding:7px 16px;margin-bottom:24px}
+h1{font-size:clamp(58px,14vw,180px);line-height:.9;text-transform:uppercase}
 h1 .hood{color:transparent;-webkit-text-stroke:3px var(--lime)}
 h1 .dot{color:var(--lime)}
-.hero p{max-width:620px;color:var(--muted);font-family:Arial,sans-serif;font-weight:700;
-  font-size:clamp(15px,2.4vw,19px);line-height:1.55;margin:28px auto 34px}
+.hero p{color:var(--muted);font-family:Arial,sans-serif;font-weight:700;font-size:clamp(15px,2.4vw,19px);margin:26px 0 32px}
 .hero p b{color:var(--bone)}
-.hero-cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
-.hero-faces{display:flex;gap:14px;margin-top:52px;flex-wrap:wrap;justify-content:center}
-.hero-faces img{width:clamp(92px,16vw,150px);aspect-ratio:1;object-fit:cover;border-radius:18px;
+.cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.faces{display:flex;gap:14px;margin-top:48px;flex-wrap:wrap;justify-content:center}
+.faces img{width:clamp(92px,16vw,150px);aspect-ratio:1;object-fit:cover;border-radius:18px;
   border:2px solid var(--line);transform:rotate(-3deg);transition:.25s}
-.hero-faces img:nth-child(even){transform:rotate(3deg) translateY(10px)}
-.hero-faces img:hover{transform:rotate(0) scale(1.07);border-color:var(--lime);z-index:2}
-
-.marquee{border-top:2px solid var(--lime);border-bottom:2px solid var(--lime);background:var(--lime);
-  color:#000;overflow:hidden;white-space:nowrap;padding:10px 0;transform:rotate(-1.2deg) scale(1.02)}
-.marquee div{display:inline-block;animation:scroll 22s linear infinite;font-size:18px;text-transform:uppercase}
+.faces img:nth-child(even){transform:rotate(3deg) translateY(10px)}
+.faces img:hover{transform:scale(1.07);border-color:var(--lime)}
+.marquee{background:var(--lime);color:#000;overflow:hidden;white-space:nowrap;padding:10px 0;transform:rotate(-1.2deg) scale(1.02)}
+.marquee div{display:inline-block;animation:scroll 20s linear infinite;font-size:18px;text-transform:uppercase}
 @keyframes scroll{to{transform:translateX(-50%)}}
-
-section{max-width:1180px;margin:0 auto;padding:96px 22px}
-.kicker{color:var(--lime);margin-bottom:14px}
-h2{font-size:clamp(34px,6vw,64px);line-height:1;text-transform:uppercase;margin-bottom:20px}
-.lead{color:var(--muted);font-family:Arial,sans-serif;font-weight:700;line-height:1.65;max-width:680px;font-size:16px}
-.lead b{color:var(--bone)}
-
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:44px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 24px}
-.stat .num{font-size:46px;color:var(--lime);line-height:1}
+section{max-width:1180px;margin:0 auto;padding:84px 22px}
+h2{font-size:clamp(32px,6vw,58px);line-height:1;text-transform:uppercase;text-align:center}
+.sub{text-align:center;color:var(--muted);font-family:Arial,sans-serif;font-weight:700;margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:40px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;text-align:center}
+.stat .num{font-size:44px;color:var(--lime);line-height:1}
 .stat .lbl{margin-top:10px;color:var(--muted)}
-
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:40px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.2s}
 .card:hover{transform:translateY(-5px);border-color:var(--lime)}
 .card img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
-.card .meta{padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
-.card .meta .no{font-size:14px}
-.card .meta .tr{color:var(--muted)}
-.more{text-align:center;margin-top:36px}
-
-.traits{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:40px}
-.trait{border:1px solid var(--line);border-radius:20px;padding:26px;background:linear-gradient(160deg,#12130e,#0a0b09)}
-.trait .sw{width:38px;height:38px;border-radius:12px;margin-bottom:16px}
-.trait h3{text-transform:uppercase;font-size:17px;margin-bottom:8px}
-.trait p{color:var(--muted);font-family:Arial,sans-serif;font-weight:700;font-size:14px;line-height:1.55}
-
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:40px}
-.step{border-top:3px solid var(--lime);padding:24px 4px}
-.step .n{font-size:40px;color:transparent;-webkit-text-stroke:2px var(--lime)}
-.step h3{text-transform:uppercase;margin:12px 0 8px;font-size:17px}
-.step p{color:var(--muted);font-family:Arial,sans-serif;font-weight:700;font-size:14px;line-height:1.55}
-
-.mint{background:var(--lime);color:#000;border-radius:28px;padding:56px 34px;text-align:center;position:relative;overflow:hidden}
-.mint h2{color:#000}
-.mint p{font-family:Arial,sans-serif;font-weight:700;max-width:560px;margin:0 auto 28px;line-height:1.6}
+.card .meta{padding:11px 14px;display:flex;justify-content:space-between}
+.card .meta span:last-child{color:var(--muted)}
+.more{text-align:center;margin-top:34px}
+.mint{background:var(--lime);color:#000;border-radius:28px;padding:56px 30px;text-align:center}
+.mint p{font-family:Arial,sans-serif;font-weight:700;margin:16px auto 28px;max-width:480px;line-height:1.6}
 .mint .btn{background:#000;color:var(--lime);border-color:#000}
 .mint .btn:hover{background:transparent;color:#000}
-
-.faq{margin-top:36px;border-top:1px solid var(--line)}
-.faq details{border-bottom:1px solid var(--line);padding:20px 4px}
-.faq summary{cursor:pointer;text-transform:uppercase;font-size:16px;list-style:none}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";float:right;color:var(--lime);font-size:22px}
-.faq details[open] summary::after{content:"–"}
-.faq p{color:var(--muted);font-family:Arial,sans-serif;font-weight:700;line-height:1.65;margin-top:12px;max-width:760px}
-
-footer{border-top:1px solid var(--line);padding:44px 22px;text-align:center;color:var(--muted)}
-footer .big{font-size:clamp(34px,8vw,84px);color:var(--bone);text-transform:uppercase;line-height:1;margin-bottom:16px}
+footer{border-top:1px solid var(--line);padding:40px 22px;text-align:center;color:var(--muted)}
+footer .big{font-size:clamp(34px,8vw,80px);color:var(--bone);text-transform:uppercase;line-height:1;margin-bottom:14px}
 footer .big b{color:var(--lime)}
-@media(max-width:640px){nav{display:none}}
 </style>
 </head>
 <body>
 
 <header>
   <a class="logo" href="#">NPC<b>SHOOD</b></a>
-  <nav>
-    <a href="#collection">Collection</a>
-    <a href="#traits">Traits</a>
-    <a href="#how">How</a>
-    <a href="#faq">FAQ</a>
-  </nav>
   <a class="btn" href="#mint">Mint</a>
 </header>
 
 <div class="hero">
   <div class="blob" style="width:420px;height:420px;background:var(--lime);top:-120px;left:-120px"></div>
-  <div class="blob" style="width:360px;height:360px;background:var(--pink);bottom:-100px;right:-80px"></div>
-  <div class="tag mono">357 pieces · Robinhood Chain · GTD free</div>
+  <div class="blob" style="width:340px;height:340px;background:#ff4fd8;bottom:-100px;right:-80px"></div>
+  <div class="tag mono">357 pieces · GTD free</div>
   <h1>NPC<br><span class="hood">SHOOD</span><span class="dot">.</span></h1>
-  <p>Flat faces. Dot eyes. Line mouths. <b>Every hood, background and accessory changes</b> — graffiti hoodies, wild traits, zero repeats. The NPCs finally got drip.</p>
-  <div class="hero-cta">
+  <p>Flat faces. <b>Every hood changes.</b></p>
+  <div class="cta">
     <a class="btn" href="#mint">Get GTD</a>
-    <a class="btn ghost" href="#collection">See the hoods</a>
+    <a class="btn ghost" href="#hoods">See hoods</a>
   </div>
-  <div class="hero-faces" id="heroFaces"></div>
+  <div class="faces" id="faces"></div>
 </div>
 
 <div class="marquee"><div id="mq"></div></div>
 
-<section id="about">
-  <div class="kicker mono">// The collection</div>
-  <h2>Same face.<br>Never the same hood.</h2>
-  <p class="lead">Every NPCSHOOD keeps the same flat NPC face — dot eyes, line mouth, no nose, no drama. Everything else is chaos: <b>hood shape, material, colour, background texture, clothing, eyes, head, mouth and swag rotate on every single piece.</b> 357 hoods. 357 combinations. No identical twins.</p>
+<section>
   <div class="stats">
-    <div class="stat"><div class="num">357</div><div class="lbl mono">Total supply</div></div>
+    <div class="stat"><div class="num">357</div><div class="lbl mono">Supply</div></div>
     <div class="stat"><div class="num">7</div><div class="lbl mono">Trait layers</div></div>
-    <div class="stat"><div class="num">0</div><div class="lbl mono">Identical combos</div></div>
-    <div class="stat"><div class="num">1024²</div><div class="lbl mono">Every artwork</div></div>
+    <div class="stat"><div class="num">0</div><div class="lbl mono">Duplicates</div></div>
+    <div class="stat"><div class="num">FREE</div><div class="lbl mono">GTD mint</div></div>
   </div>
 </section>
 
-<section id="collection">
-  <div class="kicker mono">// Specimens</div>
-  <h2>Meet the hoods</h2>
-  <p class="lead">A rotating slice of the collection, straight from the vault. Every image below is a real piece, numbered and on record.</p>
+<section id="hoods">
+  <h2>The Hoods</h2>
+  <p class="sub">Real pieces from the collection.</p>
   <div class="grid" id="grid"></div>
-  <div class="more"><button class="btn ghost" id="shuffle">Shuffle specimens</button></div>
-</section>
-
-<section id="traits">
-  <div class="kicker mono">// Trait system</div>
-  <h2>Seven layers<br>of chaos</h2>
-  <div class="traits">
-    <div class="trait"><div class="sw" style="background:var(--lime)"></div><h3>Background</h3><p>Fire, frost, slime, teal, purple, green — textured worlds, never a default galaxy.</p></div>
-    <div class="trait"><div class="sw" style="background:var(--pink)"></div><h3>Clothing</h3><p>Wizard robes, kimonos, puffers, doctor coats, jester fits, ugly sweaters and more.</p></div>
-    <div class="trait"><div class="sw" style="background:var(--cyan)"></div><h3>Fur / Hood</h3><p>Magma, diamond, skeleton, rainbow, fennec, trash panda — the hood itself is a trait.</p></div>
-    <div class="trait"><div class="sw" style="background:var(--gold)"></div><h3>Eyes</h3><p>Monocle, blindfold, cyber, lens flare, cyclops, sparkles. Rare eyes hit different.</p></div>
-    <div class="trait"><div class="sw" style="background:#8b5cff"></div><h3>Head</h3><p>Halos, trilbys, bucket hats, ink crowns, headphones, underpants. Yes, underpants.</p></div>
-    <div class="trait"><div class="sw" style="background:#ff6a00"></div><h3>Mouth</h3><p>Golden grills, fangs, cigars, laser beams, rainbow drool, dynamite. Choose wisely.</p></div>
-    <div class="trait"><div class="sw" style="background:#00e08a"></div><h3>Swag</h3><p>Bags, earrings, or absolutely nothing. The NPC decides.</p></div>
-    <div class="trait"><div class="sw" style="background:var(--bone)"></div><h3>The Face</h3><p>Dot eyes. Line mouth. Flat forever. The one thing that never changes.</p></div>
-  </div>
-</section>
-
-<section id="how">
-  <div class="kicker mono">// How it works</div>
-  <h2>Four steps<br>to the hood</h2>
-  <div class="steps">
-    <div class="step"><div class="n">I</div><h3>Follow</h3><p>Follow the official NPCSHOOD account on X so you never miss a drop.</p></div>
-    <div class="step"><div class="n">II</div><h3>GTD free</h3><p>Like, repost and quote the GTD post, then drop your wallet in the comments.</p></div>
-    <div class="step"><div class="n">III</div><h3>Mint</h3><p>Mint your hood on Robinhood Chain when the window opens. Date TBA.</p></div>
-    <div class="step"><div class="n">IV</div><h3>Reveal</h3><p>Your flat face, your chaos. Metadata and traits are already on record for all 357.</p></div>
-  </div>
+  <div class="more"><button class="btn ghost" id="shuffle">Shuffle</button></div>
 </section>
 
 <section id="mint">
   <div class="mint">
-    <div class="mono" style="margin-bottom:14px">// Mint</div>
-    <h2>GTD is free.<br>Don't sleep.</h2>
-    <p>357 hoods total. GTD spots go to the wallets in the GTD post comments. Mint date and price details drop on X first.</p>
-    <a class="btn" href="https://github.com/Docklin-app/Npcshoodrh2" target="_blank" rel="noopener">View the vault</a>
-  </div>
-</section>
-
-<section id="faq">
-  <div class="kicker mono">// FAQ</div>
-  <h2>Questions</h2>
-  <div class="faq">
-    <details><summary>What is NPCSHOOD?</summary><p>A 357-piece NFT collection of flat-faced NPCs in graffiti hoodies. The face never changes — dot eyes, line mouth — while hood, background, clothing, eyes, head, mouth and swag rotate on every piece.</p></details>
-    <details><summary>How many are there?</summary><p>357 total, numbered #1 to #357. Every image and metadata file is already published in the public vault.</p></details>
-    <details><summary>Which chain?</summary><p>Robinhood Chain. Mint details, date and price will be announced on X.</p></details>
-    <details><summary>How do I get GTD?</summary><p>Follow the official account, like + repost + quote the GTD post, and paste your wallet address in the comments of that post.</p></details>
-    <details><summary>Are any two identical?</summary><p>No. Trait combinations were checked across the collection — no two hoods share the exact same full combination.</p></details>
-    <details><summary>Where do the images live?</summary><p>In the public GitHub vault, folder nft/ (001.webp–357.webp), with matching metadata in metadata/ (1.json–357.json).</p></details>
+    <h2>GTD is free.</h2>
+    <p>Follow on X. Like, repost, quote the GTD post. Drop your wallet in the comments. Done.</p>
+    <a class="btn" href="https://github.com/Docklin-app/Npcshoodrh2" target="_blank" rel="noopener">View vault</a>
   </div>
 </section>
 
 <footer>
   <div class="big">NPC<b>SHOOD</b></div>
-  <div class="mono">357 hoods · flat faces · every hood changes</div>
-  <p style="margin-top:18px" class="mono"><a href="https://github.com/Docklin-app/Npcshoodrh2" target="_blank" rel="noopener">GitHub vault</a></p>
+  <div class="mono">357 hoods · every hood changes</div>
 </footer>
 
 <script>
 const BASE="https://raw.githubusercontent.com/Docklin-app/Npcshoodrh2/main/nft/";
 const pad=n=>String(n).padStart(3,"0");
-const pick=(count,pool)=>{const s=new Set();while(s.size<count)s.add(pool[Math.floor(Math.random()*pool.length)]);return[...s]};
-const all=Array.from({length:357},(_,i)=>i+1);
-
-// hero faces: mix of v10 + v11
-document.getElementById("heroFaces").innerHTML=
+document.getElementById("faces").innerHTML=
   [240,7,276,150,333,42].map(n=>`<img src="${BASE}${pad(n)}.webp" alt="NPCSHOOD #${n}" loading="lazy">`).join("");
-
-// marquee
-const words="NPCSHOOD ✦ 357 HOODS ✦ FLAT FACES ✦ EVERY HOOD CHANGES ✦ GTD FREE ✦ ROBINHOOD CHAIN ✦ ";
-document.getElementById("mq").textContent=words.repeat(6);
-
-function renderGrid(){
-  const nums=pick(24,all).sort((a,b)=>a-b);
-  document.getElementById("grid").innerHTML=nums.map(n=>`
-    <div class="card">
-      <img src="${BASE}${pad(n)}.webp" alt="NPCSHOOD #${n}" loading="lazy">
-      <div class="meta"><span class="no">#${n}</span><span class="tr mono">NPCSHOOD</span></div>
-    </div>`).join("");
+document.getElementById("mq").textContent="NPCSHOOD ✦ 357 HOODS ✦ EVERY HOOD CHANGES ✦ GTD FREE ✦ ".repeat(6);
+function render(){
+  const s=new Set();while(s.size<24)s.add(1+Math.floor(Math.random()*357));
+  document.getElementById("grid").innerHTML=[...s].sort((a,b)=>a-b).map(n=>`
+    <div class="card"><img src="${BASE}${pad(n)}.webp" alt="NPCSHOOD #${n}" loading="lazy">
+    <div class="meta"><span>#${n}</span><span class="mono">NPCSHOOD</span></div></div>`).join("");
 }
-renderGrid();
-document.getElementById("shuffle").addEventListener("click",renderGrid);
+render();
+document.getElementById("shuffle").addEventListener("click",render);
 </script>
 </body>
 </html>
