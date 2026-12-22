@@ -237,8 +237,8 @@ footer .fine{margin-top:34px;color:#6e5a4c}
     </div>
 
     <div class="cta">
-      <!-- MINT LINK PLACEHOLDER: swap href="#" for the real mint URL at 12:00 UTC -->
-      <a class="btn disabled" id="mintBtn" href="#" aria-disabled="true" title="Mint link drops at 12:00 UTC">✕ Mint — link drops 12:00 UTC</a>
+      <!-- Mint link: https://opensea.io/collection/npcshoodrh -->
+      <a class="btn disabled" id="mintBtn" href="https://opensea.io/collection/npcshoodrh" target="_blank" rel="noopener" aria-disabled="true" title="Mint link drops at 12:00 UTC">✕ Mint — link drops 12:00 UTC</a>
       <a class="btn ghost" href="https://x.com/NpcsHood" target="_blank" rel="noopener">Get GTD on X</a>
     </div>
     <div class="cta-note mono">10 GTD free · Public $1 in ETH · Max 30 / wallet</div>
@@ -298,8 +298,8 @@ footer .fine{margin-top:34px;color:#6e5a4c}
         button below goes live — no whitelist grind, no gas war theatre. Minted hoods stay
         <b>UNREVEALED</b> during the mint. Reveal after the mint ends.</p>
       <div class="cta">
-        <!-- MINT LINK PLACEHOLDER: swap href="#" for the real mint URL at 12:00 UTC -->
-        <a class="btn disabled" id="mintBtn2" href="#" aria-disabled="true" title="Mint link drops at 12:00 UTC">✕ Mint — link drops 12:00 UTC</a>
+        <!-- Mint link: https://opensea.io/collection/npcshoodrh -->
+        <a class="btn disabled" id="mintBtn2" href="https://opensea.io/collection/npcshoodrh" target="_blank" rel="noopener" aria-disabled="true" title="Mint link drops at 12:00 UTC">✕ Mint — link drops 12:00 UTC</a>
         <a class="btn ghost" href="https://x.com/NpcsHood" target="_blank" rel="noopener">@NpcsHood on X</a>
       </div>
     </div>
@@ -384,8 +384,8 @@ function tick(){
   if(diff<=0){
     diff=0; cd.classList.add("live"); cdLabel.textContent="✕ Mint is live ✕";
     document.querySelectorAll(".btn.disabled").forEach(b=>{
-      b.textContent="✕ Mint now — link on X"; b.classList.remove("disabled");
-      b.removeAttribute("aria-disabled"); b.href="https://x.com/NpcsHood";
+      b.textContent="✕ Mint now on OpenSea"; b.classList.remove("disabled");
+      b.removeAttribute("aria-disabled"); b.href="https://opensea.io/collection/npcshoodrh";
       b.target="_blank"; b.rel="noopener";
     });
   }
